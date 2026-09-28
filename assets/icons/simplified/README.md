@@ -1,0 +1,1 @@
+Simplified CC BY 3.0 adaptations for small HUD rendering. Attribution and original source links are in ../CREDITS.md and ../manifest.json. Render the SVGs with resvg-py at 256 x 256, white on transparency, then run scripts/Embed-Icons.py. No AI image generation was used.

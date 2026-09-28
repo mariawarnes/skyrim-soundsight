@@ -1,0 +1,47 @@
+[b]SoundSight — Visual Sound Indicators[/b]
+
+See where recognized sounds are coming from, and what is making them.
+
+SoundSight is an accessibility-focused SKSE plugin that adds sound-category icons and curved directional indicators around the crosshair. It is designed to help players who cannot reliably hear or distinguish Skyrim's audio cues.
+
+[b]Features[/b]
+- Category icons for voices, creatures, dragons, weapons, bows, magic, shouts, traps, footsteps, hooves, carts, doors, machinery, fire, water and splashes.
+- Light red combat/warning cues and white ordinary cues. Combat colour applies regardless of who makes the sound.
+- Fading based on estimated playback gain, with an optional thickness cue.
+- Smoothed movement, fading black outlines, and no HUD text or background ring.
+- Player-specific footstep and landing assets are excluded; nearby footstep events are grouped to reduce clutter.
+- Recognized dragon cries can show an icon even when the game supplies no directional emitter.
+- F7 toggle and INI configuration. No ESP, Papyrus scripts or MCM required.
+
+[b]Requirements[/b]
+Windows / Steam Skyrim Special Edition 1.7.104.0 is the in-game-tested target. Install matching [url=https://skse.silverlock.org/]SKSE64 2.3.1[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library v13[/url]. The Anniversary DLC purchase is not required.
+
+The binary also accepts Steam 1.6.1170 and 1.5.97, but they remain untested experimental targets. VR, GOG, Game Pass, Epic, Legendary Edition and other versions are unsupported.
+
+[b]Install[/b]
+Install the main ZIP with Vortex or MO2 and launch through SKSE. Disable older SoundSight / Directional Sound Indicator versions. Internal filenames remain DirectionalSoundIndicator for upgrade compatibility. Back up customized INI settings before updating.
+
+[b]Native Skyrim icons[/b]
+The native dragon-head marker and horseshoe shown in the key require the separate Native Icon Setup download. Bethesda artwork is not redistributed: the helper reads your installed game files. It is an offline PowerShell helper with instructions for separately obtaining Java and FFDec. It does not download tools itself. Without setup, the mod uses custom dragon/hoof fallback glyphs. Other icons work immediately.
+
+[b]Configuration[/b]
+Edit Data/SKSE/Plugins/DirectionalSoundIndicator.ini, then restart. Adjust scale, radius, opacity, position, smoothing, threshold, sensitivity, hold/fade times and optional intensity-based thickness. F7 toggles the display.
+
+[b]Important limits[/b]
+Intensity estimates playback gain, not measured loudness or exact audibility. Classification uses sound filenames and does not track actor ownership or live combat state. Unknown sounds are hidden; mod-added sounds may need mappings. Footstep grouping is approximate. Non-directional speech only appears during an open dialogue conversation. ENB, upscalers, Community Shaders and other overlays have not been comprehensively tested.
+
+The latest development build was exercised in-game on Steam 1.7.104; its log confirms native icons and the distant introductory dragon cry. Version 1.0.5 adds bow, creature and magic mapping fixes and prepared-sound geometry retention. Those changes still need live encounter testing before publication. Other runtime/mod combinations need testing. The preview images are labelled simulated HUD previews, not in-game screenshots.
+
+[b]Source and credits[/b]
+Download the matching Source archive from this page. Code: GPL-3.0-or-later. Built with CommonLibSSE-NG, Dear ImGui and LodePNG; full dependency notices are included. Icons by Lorc, Skoll, Delapouite and Carl Olsen from [url=https://game-icons.net/]Game-icons.net[/url], CC BY 3.0. Native Skyrim symbols belong to Bethesda and are extracted locally.
+
+[b]Reporting issues[/b]
+Include your exact Skyrim/SKSE versions, camera mode, relevant renderer/audio mods, reproduction steps and relevant lines from Documents/My Games/Skyrim Special Edition/SKSE/DirectionalSoundIndicator.log. Review logs for personal paths before posting them.
+
+The unsigned plugin hooks the game's audio/render functions. No antivirus result guarantees zero false positives. Never disable protection to install a flagged download; wait for Nexus review.
+
+[b]Muted audio support[/b]
+Visual cues ignore master/category audio sliders by default. Keep sounds muted if you prefer. Set Audio / FollowAudioVolume=1 in the INI to follow the actual playback mix. Default intensity preserves source and spatial attenuation but excludes category mix scaling. The 1.0.5 fix awaits live muted-audio retesting.
+
+[b]Creature-specific symbols[/b]
+Undead use a skull, Daedra a horned head, Falmer/hagravens a creature head, giants a mammoth skull, Dwarven constructs a gear, spriggans a tree and wisps a spirit. Animals/trolls retain paws. Action sounds retain their specific icons. The optional native extractor now includes giant-camp and grove markers; licensed fallbacks work without it. The 1.0.5 classifications await live encounter testing.

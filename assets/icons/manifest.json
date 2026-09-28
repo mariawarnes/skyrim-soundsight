@@ -1,0 +1,154 @@
+{
+  "Speech": {
+    "file": "skoll-talk.png",
+    "author": "Skoll",
+    "source": "https://game-icons.net/1x1/skoll/talk.html",
+    "license": "CC BY 3.0",
+    "sha256": "4f9d3c6cffb31aacc23cdf5530f56e2c0fbc0f42bc1b2b0490c37e0aeddec67f"
+  },
+  "Creature": {
+    "file": "lorc-flat-paw-print.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/flat-paw-print.html",
+    "license": "CC BY 3.0",
+    "sha256": "4a035c69f68186176c783453e46e5fad29f49eed5dfef9026641a0877a651fd1"
+  },
+  "Weapon": {
+    "file": "lorc-crossed-swords.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/crossed-swords.html",
+    "license": "CC BY 3.0",
+    "sha256": "082cef08b0570a13320154539b712fa8423298cb978593959467ae5489eed65f"
+  },
+  "Bow": {
+    "file": "delapouite-bow-arrow.png",
+    "author": "Delapouite",
+    "source": "https://game-icons.net/1x1/delapouite/bow-arrow.html",
+    "license": "CC BY 3.0",
+    "sha256": "5b2257120f9ba7ca14d730030400abd6a04e728011e975443f868c29bb7883b8"
+  },
+  "Spell": {
+    "file": "lorc-magic-palm.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/magic-palm.html",
+    "license": "CC BY 3.0",
+    "sha256": "215672edf6ebb0f880d26cd5c4fa4b34a740980a216b88c53ffb78663d962c62"
+  },
+  "Shout": {
+    "file": "lorc-shouting.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/shouting.html",
+    "license": "CC BY 3.0",
+    "sha256": "7cb520bf93b972ea847aaf059391030c76ac8fe22928a8bb1f506431f6509f45"
+  },
+  "Trap": {
+    "file": "lorc-wolf-trap.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/wolf-trap.html",
+    "license": "CC BY 3.0",
+    "sha256": "974ded1340f0efed8a81af66004803b7acb3e1812d09dbe37c368905a6ff4000"
+  },
+  "Fire": {
+    "file": "carl-olsen-flame.png",
+    "author": "Carl Olsen",
+    "source": "https://game-icons.net/1x1/carl-olsen/flame.html",
+    "license": "CC BY 3.0",
+    "sha256": "ded2bc1697d6705d557eafe5234137d0a70b4b6047c1712b0898fb57359c7a83"
+  },
+  "Footstep": {
+    "file": "skoll-footsteps.png",
+    "author": "Skoll",
+    "source": "https://game-icons.net/1x1/skoll/footsteps.html",
+    "license": "CC BY 3.0",
+    "sha256": "f6ce42e27d3ce2f7edadc7f333959155e2f44214e52d21d066097beea973fff6"
+  },
+  "Cart": {
+    "file": "lorc-cartwheel.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/cartwheel.html",
+    "license": "CC BY 3.0",
+    "sha256": "61b2d6989702f55fa873a1c72cadb38850a5db4af595067bb73272342d321b03"
+  },
+  "Door": {
+    "file": "delapouite-door.png",
+    "author": "Delapouite",
+    "source": "https://game-icons.net/1x1/delapouite/door.html",
+    "license": "CC BY 3.0",
+    "sha256": "627430f2509491e8c087d4b1f5b0d4c30ee4f2075d375c5faf669d32111300ff"
+  },
+  "Machinery": {
+    "file": "lorc-cog.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/cog.html",
+    "license": "CC BY 3.0",
+    "sha256": "a31074d1d42435574de3f171cf1b5a9aeac3f6c66d497ec08ac160bd402bab59"
+  },
+  "Water": {
+    "file": "lorc-droplets.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/droplets.html",
+    "license": "CC BY 3.0",
+    "sha256": "82922cd5dd0c99942adb0b2d22fdb00e9499939f08306420dbd8b8221456a355"
+  },
+  "Splash": {
+    "file": "lorc-water-splash.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/water-splash.html",
+    "license": "CC BY 3.0",
+    "sha256": "1ac1e609dc51a25b6f4cc126f9929aea1603a7e257bf434240902a813cb6ff31"
+  },
+  "Undead": {
+    "file": "sbed-death-skull.png",
+    "author": "Sbed",
+    "source": "https://game-icons.net/1x1/sbed/death-skull.html",
+    "license": "CC BY 3.0",
+    "modified": false,
+    "sha256": "b683b0ebd3c9d18aca003eb004a52c93ff2becfd11a0b1e86ee8aab5d6a3efaf"
+  },
+  "Daedra": {
+    "file": "soundsight-daedra.png",
+    "author": "Lorc; simplified by SoundSight contributors",
+    "source": "https://game-icons.net/1x1/lorc/daemon-skull.html",
+    "license": "CC BY 3.0",
+    "modified": true,
+    "sha256": "df692292c65340e7c04b547214b659d3a2f63adc931469f8558ff766d3877fdf"
+  },
+  "Humanoid": {
+    "file": "soundsight-humanoid.png",
+    "author": "Delapouite; simplified by SoundSight contributors",
+    "source": "https://game-icons.net/1x1/delapouite/goblin-head.html",
+    "license": "CC BY 3.0",
+    "modified": true,
+    "sha256": "df1c474546ce7baa6002202d78067dbce60e8d1c79999f441a61b75698b0592b"
+  },
+  "Spirit": {
+    "file": "soundsight-spirit.png",
+    "author": "Lorc; simplified by SoundSight contributors",
+    "source": "https://game-icons.net/1x1/lorc/spectre.html",
+    "license": "CC BY 3.0",
+    "modified": true,
+    "sha256": "fe7d9399dcefad487c7bc661fe1f2a3d9f8da18cc515a188812c35f01da4041e",
+    "modifications": "Original Spectre body and eyes retained; open mouth and detached flourishes removed."
+  },
+  "Giant": {
+    "file": "lorc-animal-skull.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/animal-skull.html",
+    "license": "CC BY 3.0",
+    "sha256": "3bde15ef832de137e6154eb75c88fb1a51c1b75acdfa05f268c9e5601f8818f8"
+  },
+  "Nature": {
+    "file": "lorc-pine-tree.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/pine-tree.html",
+    "license": "CC BY 3.0",
+    "sha256": "7ae51f48ec386d444684f6ebf11cf2ec718dffb5b4bfd94231590d6568df68d8"
+  },
+  "Construct": {
+    "file": "lorc-cog.png",
+    "author": "Lorc",
+    "source": "https://game-icons.net/1x1/lorc/cog.html",
+    "license": "CC BY 3.0",
+    "sha256": "a31074d1d42435574de3f171cf1b5a9aeac3f6c66d497ec08ac160bd402bab59"
+  }
+}
