@@ -2,14 +2,18 @@
 #include <imgui.h>
 #include <backends/imgui_impl_dx11.h>
 #include <chrono>
+#include <wrl/client.h>
 #include "CategoryIcons.h"
 #include "DirectionalArc.h"
 
 namespace dsi {
 namespace {
+using Microsoft::WRL::ComPtr;
 ImGuiContext* hudContext{};
 ID3D11Device* device{};
 ID3D11DeviceContext* context{};
+bool hudFaulted{};
+unsigned long faultCode{};
 auto lastFrame=std::chrono::steady_clock::now();
 ImU32 ink(float opacity) { return IM_COL32(239,248,255,static_cast<int>(255*std::clamp(opacity,0.f,1.f))); }
 void draw(const Frame& frame,const Settings& settings,bool demo) {
@@ -70,27 +74,37 @@ void shutdownHud() {
     ImGui::DestroyContext(hudContext);
     ImGui::SetCurrentContext(previous==hudContext?nullptr:previous);
     hudContext=nullptr;
-    context->Release(); device->Release(); context=nullptr; device=nullptr;
+    if (context) context->Release();
+    if (device) device->Release();
+    context=nullptr; device=nullptr;
 }
-void renderHud(IDXGISwapChain* swapChain,const Frame& frame,const Settings& settings,bool demo) {
-    ID3D11Device* currentDevice{};
-    if (FAILED(swapChain->GetDevice(__uuidof(ID3D11Device),reinterpret_cast<void**>(&currentDevice)))) return;
-    if (device&&device!=currentDevice) shutdownHud();
+namespace {
+void renderHudUnguarded(IDXGISwapChain* swapChain,const Frame& frame,const Settings& settings,bool demo) {
+    // Take the device from the back buffer itself. Wrappers around the game's swap chain
+    // (frame generation, upscalers) can hand out a different device or context than the one
+    // we cached, and drawing through a mismatched pair crashes inside d3d11.
+    ComPtr<ID3D11Texture2D> buffer;
+    if (FAILED(swapChain->GetBuffer(0,__uuidof(ID3D11Texture2D),reinterpret_cast<void**>(buffer.GetAddressOf())))) return;
+    ComPtr<ID3D11Device> currentDevice;
+    buffer->GetDevice(&currentDevice);
+    if (!currentDevice) return;
+    ComPtr<ID3D11DeviceContext> currentContext;
+    currentDevice->GetImmediateContext(&currentContext);
+    if (!currentContext) return;
+    if (hudContext&&(device!=currentDevice.Get()||context!=currentContext.Get())) shutdownHud();
     auto* previous=ImGui::GetCurrentContext();
     if (!hudContext) {
-        device=currentDevice; device->GetImmediateContext(&context);
+        device=currentDevice.Detach(); context=currentContext.Detach();
         hudContext=ImGui::CreateContext();
         auto& io=ImGui::GetIO();
         io.IniFilename=nullptr; io.LogFilename=nullptr;
         if (!ImGui_ImplDX11_Init(device,context)) { shutdownHud(); ImGui::SetCurrentContext(previous); return; }
         initializeIconTextures(device);
-    } else { currentDevice->Release(); ImGui::SetCurrentContext(hudContext); }
-    ID3D11Texture2D* buffer{};
-    if (FAILED(swapChain->GetBuffer(0,__uuidof(ID3D11Texture2D),reinterpret_cast<void**>(&buffer)))) { ImGui::SetCurrentContext(previous); return; }
+    } else ImGui::SetCurrentContext(hudContext);
     D3D11_TEXTURE2D_DESC desc{}; buffer->GetDesc(&desc);
-    ID3D11RenderTargetView* target{};
-    const auto hr=device->CreateRenderTargetView(buffer,nullptr,&target); buffer->Release();
-    if (FAILED(hr)) { ImGui::SetCurrentContext(previous); return; }
+    ComPtr<ID3D11RenderTargetView> target;
+    if (FAILED(device->CreateRenderTargetView(buffer.Get(),nullptr,&target))) { ImGui::SetCurrentContext(previous); return; }
+    buffer.Reset(); // Do not retain a backbuffer reference across ResizeBuffers.
     const auto now=std::chrono::steady_clock::now();
     auto& io=ImGui::GetIO(); io.DisplaySize={static_cast<float>(desc.Width),static_cast<float>(desc.Height)};
     io.DeltaTime=std::clamp(std::chrono::duration<float>(now-lastFrame).count(),0.001f,0.1f); lastFrame=now;
@@ -100,13 +114,36 @@ void renderHud(IDXGISwapChain* swapChain,const Frame& frame,const Settings& sett
     ID3D11RenderTargetView* oldTargets[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT]{};
     ID3D11DepthStencilView* oldDepth{};
     context->OMGetRenderTargets(D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT,oldTargets,&oldDepth);
-    context->OMSetRenderTargets(1,&target,nullptr);
+    auto* targetView=target.Get();
+    context->OMSetRenderTargets(1,&targetView,nullptr);
     ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
     context->OMSetRenderTargets(D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT,oldTargets,oldDepth);
     for (auto* old:oldTargets) if (old) old->Release();
     if (oldDepth) oldDepth->Release();
-    target->Release(); // Do not retain a backbuffer reference across ResizeBuffers.
     ImGui::SetCurrentContext(previous);
+}
+#ifdef _MSC_VER
+// No C++ objects with destructors may live in a function that uses __try.
+bool renderHudGuarded(IDXGISwapChain* swapChain,const Frame& frame,const Settings& settings,bool demo) {
+    __try { renderHudUnguarded(swapChain,frame,settings,demo); return true; }
+    __except(EXCEPTION_EXECUTE_HANDLER) { faultCode=GetExceptionCode(); return false; }
+}
+#else
+bool renderHudGuarded(IDXGISwapChain* swapChain,const Frame& frame,const Settings& settings,bool demo) {
+    renderHudUnguarded(swapChain,frame,settings,demo); return true;
+}
+#endif
+}
+void renderHud(IDXGISwapChain* swapChain,const Frame& frame,const Settings& settings,bool demo) {
+    if (hudFaulted) return;
+    // A fault inside the graphics driver or a wrapper layer would otherwise take the game down.
+    // Abandon the HUD for this session instead; the D3D objects are in an unknown state, so
+    // they are deliberately leaked rather than released.
+    if (!renderHudGuarded(swapChain,frame,settings,demo)) hudFaulted=true;
+}
+bool hudDisabledByFault(unsigned long* code) {
+    if (code) *code=faultCode;
+    return hudFaulted;
 }
 }
 

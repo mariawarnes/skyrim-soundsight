@@ -273,6 +273,11 @@ HRESULT STDMETHODCALLTYPE presentHook(IDXGISwapChain* swap,UINT interval,UINT fl
         frame.count=visibleCount;
     }
     dsi::renderHud(swap,frame,settings);
+    static bool reportedFault=false;
+    if(unsigned long code{};!reportedFault&&dsi::hudDisabledByFault(&code)) {
+        SKSE::log::error("HUD disabled for this session: exception 0x{:08X} while drawing through the swap chain (likely a swap-chain/frame-generation wrapper). The game was not stopped.",code);
+        reportedFault=true;
+    }
     static bool reportedIcons=false;
     if(!reportedIcons&&dsi::loadedIconTextureCount()) {
         SKSE::log::info("HUD icons: {} textures, native dragon={}, native hoof={}",dsi::loadedIconTextureCount(),dsi::hasIconTexture(dsi::Category::Dragon),dsi::hasIconTexture(dsi::Category::Hoof));
