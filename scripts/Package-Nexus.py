@@ -65,6 +65,7 @@ source.append((root/'docs/release/SOURCE-BUILD.md',f'{prefix}/SOURCE-BUILD.md'))
 sources=archive(f'SoundSight-{version}-Source.zip',source)
 helper=archive(f'SoundSight-{version}-Native-Icon-Setup.zip',[
     (root/'scripts/Prepare-NativeIcons-Offline.ps1','Prepare-NativeIcons-Offline.ps1'),
+    (root/'scripts/prepare-native-icons-linux.py','prepare-native-icons-linux.py'),
     (root/'docs/release/Native-icons.md','README.md'),(root/'LICENSE','LICENSE'),(root/'COPYING','COPYING')])
 
 for name in ('UPLOAD-GUIDE.md','Nexus-description.bbcode.txt','CHANGELOG.md'):

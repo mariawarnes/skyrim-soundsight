@@ -2,7 +2,7 @@
 
 This optional helper extracts the Skyrim dragon-head, horseshoe, giant-camp and grove markers from **your own installed game**. The mod uses custom fallback icons until these are available. Bethesda images, Java and FFDec are not bundled with this download.
 
-The helper has no network operations, does not change antivirus settings, and does not run on mod installation. It verifies the stock HUD revision before exporting the four known symbols. It supports the stock SE HUD hash documented in the script; an unknown revision is rejected rather than extracting unrelated art.
+Two helpers are included: `Prepare-NativeIcons-Offline.ps1` for Windows, and `prepare-native-icons-linux.py` for Linux and Steam Deck (see [Linux and Steam Deck](#linux-and-steam-deck)). The Windows helper has no network operations. Neither helper changes antivirus settings or runs on mod installation. It verifies the stock HUD revision before exporting the four known symbols. It supports the stock SE HUD hash documented in the script; an unknown revision is rejected rather than extracting unrelated art.
 
 ## Prepare the tools
 
@@ -38,6 +38,31 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File '.\Prepare-NativeI
 This does not persist a policy change and does not override Group Policy. If your device policy still blocks it, use the fallback icons or consult your administrator.
 
 Restart Skyrim through SKSE. The plugin log should report `native dragon=true, native hoof=true`. It also logs the attempted paths if loading fails.
+
+## Linux and Steam Deck
+
+The PowerShell helper does not run under Linux, so use `prepare-native-icons-linux.py`. It needs only the Python 3 that comes with SteamOS. It finds Skyrim in any Steam library, including an SD card, and its Proton prefix.
+
+1. On a Steam Deck, switch to Desktop Mode (Steam menu > Power > Switch to Desktop). Close Skyrim.
+2. Extract this ZIP, for example to `Downloads/SoundSight-Native-Icon-Setup`.
+3. Open Konsole and run:
+
+   ```bash
+   python3 ~/Downloads/SoundSight-Native-Icon-Setup/prepare-native-icons-linux.py
+   ```
+
+4. If Java and FFDec are not found, the helper offers to download the same tested versions from their official GitHub releases into `~/.cache/SoundSight/tools`. These are portable copies, about 70 MB, checked against pinned SHA-256 hashes, and nothing is installed system-wide. Answer `y`. To stay offline, pass your own copies with `--java /path/to/java --ffdec-jar /path/to/ffdec.jar`.
+5. Return to Game Mode and start Skyrim through SKSE as usual.
+
+The icons are written to the game's `Data/SKSE/Plugins/DirectionalSoundIndicator/icons` and to the prefix's `AppData/Local/DirectionalSoundIndicator/icons`. Options:
+
+- `--game-path '/path/to/Skyrim Special Edition'` if Skyrim is not found automatically.
+- `--output-data-path '/path/to/MO2/mods/SoundSight Native Icons'` to create a separate MO2 mod folder, as on Windows.
+- `--prefix-local` to name the prefix's `AppData/Local` folder yourself.
+
+Once it has finished, `~/.cache/SoundSight/tools` can be deleted.
+
+If you place PNGs by hand instead, the file names must be exactly `dragon.png`, `hoof.png`, `giant.png` and `nature.png`.
 
 ## Remove generated icons
 

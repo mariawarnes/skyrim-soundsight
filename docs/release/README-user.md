@@ -24,7 +24,7 @@ Internal filenames deliberately remain `DirectionalSoundIndicator.dll`, `.ini` a
 
 ## Native Skyrim dragon and horseshoe icons
 
-Bethesda artwork is **not bundled**. To use the native dragon-head map marker and horseshoe, use the separately downloadable **SoundSight Native Icon Setup** helper once. It reads your own stock interface archive and creates the two local icon files. The helper has no network downloads; its README explains the separately obtained tools it needs.
+Bethesda artwork is **not bundled**. To use the native dragon-head map marker and horseshoe, use the separately downloadable **SoundSight Native Icon Setup** helper once. It reads your own stock interface archive and creates the two local icon files. Its README explains the tools it needs. A Linux/Steam Deck version is included alongside the Windows one.
 
 Without native setup, the mod runs using its older custom dragon-wing and horseshoe fallback glyphs. If you already prepared native icons with a development build, you do not need to repeat setup.
 

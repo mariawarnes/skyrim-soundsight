@@ -18,7 +18,7 @@ Pre-release candidate: supersedes the unpublished 1.0.0 package. Retest arrows, 
 
 1. **Main Files:** `SoundSight-1.0.5.zip`. Display name: `SoundSight 1.0.5`. Description: “Main SKSE plugin. Stock Steam 1.7.104 is the tested target. Native Skyrim dragon/hoof icons require optional local setup; fallback icons are included.”
 2. **Miscellaneous Files / Source:** `SoundSight-1.0.5-Source.zip`. Display name: `SoundSight 1.0.5 - Source`. Publish it alongside the binary, freely accessible on the same page, to supply corresponding GPL source. It includes pinned dependency source and build instructions, not compiled development tools.
-3. **Optional Files:** `SoundSight-1.0.5-Native-Icon-Setup.zip`. Display name: `Native Skyrim Icon Setup`. Description: “Optional offline local extractor for Skyrim's dragon-head and horseshoe symbols. Requires separately obtained FFDec and Java. Read the included instructions; this is not a mod-manager-installable runtime mod.”
+3. **Optional Files:** `SoundSight-1.0.5-Native-Icon-Setup.zip`. Display name: `Native Skyrim Icon Setup`. Description: “Optional local extractor for Skyrim's dragon-head and horseshoe symbols. Windows: requires separately obtained FFDec and Java. Linux/Steam Deck: Python helper that can fetch checksum-verified portable copies of both. Read the included instructions; this is not a mod-manager-installable runtime mod.”
 
 Do not upload the entire release preparation directory or nest these three ZIPs in another archive. `SHA256SUMS.txt` identifies the final archives. The security report and file manifest can be attached as documentation; do not describe them as a virus-free guarantee.
 
