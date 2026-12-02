@@ -21,12 +21,14 @@ version=json.loads((root/'vcpkg.json').read_text())['version-semver']
 out=root/'dist'/f'SoundSight-{version}-Nexus';out.mkdir(parents=True,exist_ok=True)
 stage=root/'dist'/('nexus-stage-'+uuid.uuid4().hex)
 subprocess.run([args.cmake,'--install',str(root/args.build),'--config','Release','--component','DSI','--prefix',str(stage)],check=True,stdout=subprocess.DEVNULL)
+# CommonLibSSE-NG's CMakeLists lists .clang-format as a source; without it the source archive cannot build.
+keep_dotfiles={'.clang-format'}
 def tree(path,prefix,source_only=False):
     entries=[]
     banned={'.exe','.dll','.lib','.pdb','.obj','.o','.a','.so','.zip','.7z','.rar','.bsa','.swf'}
     for p in sorted(path.rglob('*')):
         rel=p.relative_to(path)
-        if not p.is_file() or any(part.startswith('.') or part in ('__pycache__','build','node_modules') for part in rel.parts):continue
+        if not p.is_file() or any((part.startswith('.') and part not in keep_dotfiles) or part in ('__pycache__','build','node_modules') for part in rel.parts):continue
         if p.suffix=='.pyc' or (source_only and p.suffix.lower() in banned):continue
         entries.append((p,(Path(prefix)/rel).as_posix()))
     return entries
