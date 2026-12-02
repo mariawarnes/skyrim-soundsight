@@ -229,6 +229,7 @@ void loadSettings() {
     settings.centerY=read(L"Display",L"CenterY",0.5f,0.1f,0.9f);
     settings.arcMinOpacity=read(L"Display",L"ArcMinOpacity",0.25f,0.2f,1);
     settings.arcThicknessScaling=read(L"Display",L"ArcThicknessScaling",0,0,1)!=0;
+    settings.hideInDialogue=read(L"Display",L"HideInDialogue",0,0,1)!=0;
     settings.toggleKey=static_cast<unsigned>(read(L"Display",L"ToggleKey",118,0,255));
     settings.threshold=read(L"Audio",L"Threshold",0.025f,0.001f,1);
     settings.followAudioVolume=read(L"Audio",L"FollowAudioVolume",0,0,1)!=0;
@@ -246,7 +247,8 @@ HRESULT STDMETHODCALLTYPE presentHook(IDXGISwapChain* swap,UINT interval,UINT fl
     const bool key=foreground&&settings.toggleKey&&(GetAsyncKeyState(settings.toggleKey)&0x8000);
     if (key&&!previousKey) settings.enabled=!settings.enabled;
     previousKey=key;
-    const bool visible=settings.enabled&&foreground&&ui&&!ui->GameIsPaused()&&!ui->IsMenuOpen("Main Menu")&&!ui->IsMenuOpen("Loading Menu")&&!ui->IsMenuOpen("Console");
+    const bool visible=settings.enabled&&foreground&&ui&&!ui->GameIsPaused()&&!ui->IsMenuOpen("Main Menu")&&!ui->IsMenuOpen("Loading Menu")&&!ui->IsMenuOpen("Console")
+        &&!(settings.hideInDialogue&&dialogueOpen.load(std::memory_order_relaxed));
     if (!visible) { if (accepting.load()) clear(false); return originalPresent(swap,interval,flags); }
     accepting.store(true,std::memory_order_relaxed);
     static dsi::Frame snapshot;

@@ -38,6 +38,7 @@ For MO2, place the helper's generated `SKSE` folder in a dedicated mod and enabl
 - `Opacity`, `ArcMinOpacity`: visibility.
 - `SmoothingSeconds`: direction/intensity smoothing.
 - `ArcThicknessScaling=1`: optional thickness cue for intensity.
+- `HideInDialogue=1`: hide all indicators during conversations. Default `0` keeps them visible.
 - `FollowAudioVolume=0` (default): visual cues work with muted audio sliders. Set to 1 to follow playback volume. No game audio settings are changed.
 - `Threshold`, `Sensitivity`, `HoldSeconds`, `FadeSeconds`: sound sensitivity and persistence.
 
