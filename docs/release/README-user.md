@@ -1,6 +1,6 @@
 # SoundSight — Visual Sound Indicators
 
-Version 1.0.5 · Pre-release candidate — creature icons awaiting in-game retest
+Version 1.0.6 · Pre-release candidate — creature icons awaiting in-game retest
 
 SoundSight adds visual cues for recognized sounds in Skyrim. An icon identifies the sound type, a curved indicator shows its direction, and fading represents estimated playback gain. Light red marks combat/warning sounds regardless of who makes them; ordinary sounds are white.
 
@@ -15,7 +15,7 @@ The executable also accepts Steam 1.6.1170 and 1.5.97, but those targets have no
 ## Installation and updating
 
 1. Install the matching SKSE and Address Library first.
-2. Install `SoundSight-1.0.5.zip` with Vortex or Mod Organizer 2. Disable any older Directional Sound Indicator / SoundSight version. There must be only one active plugin DLL.
+2. Install `SoundSight-1.0.6.zip` with Vortex or Mod Organizer 2. Disable any older Directional Sound Indicator / SoundSight version. There must be only one active plugin DLL.
 3. Start Skyrim through SKSE.
 
 Manual install: merge the archive's `SKSE` directory into Skyrim's `Data` directory. Keep the documentation and licence files. No ESP, load-order entry, Papyrus scripts or MCM is required.
@@ -62,7 +62,7 @@ To remove: close Skyrim and disable/uninstall the mod. If you used the manual na
 
 ## Source, artwork and security
 
-Corresponding project and bundled dependency source is available in **SoundSight-1.0.5-Source.zip**, published alongside this download. Code is GPL-3.0-or-later; see `COPYING`, `LICENSE` and the third-party notices. Licensed icon credits are in `licenses/CREDITS.md`. Native Skyrim artwork belongs to Bethesda and is extracted locally only.
+Corresponding project and bundled dependency source is available in **SoundSight-1.0.6-Source.zip**, published alongside this download. Code is GPL-3.0-or-later; see `COPYING`, `LICENSE` and the third-party notices. Licensed icon credits are in `licenses/CREDITS.md`. Native Skyrim artwork belongs to Bethesda and is extracted locally only.
 
 The main package contains an unsigned SKSE DLL, configuration/data files, documentation and licences. It has no launcher, installer executable, downloader or autostart component. The DLL hooks Skyrim's own audio and rendering functions; this can resemble behaviours antivirus heuristics inspect. Scan results are specific to the scanned files and engine/date, and cannot guarantee that every vendor will accept them. Never disable antivirus or add an exclusion to install this mod; use Nexus's review process if a file is flagged.
 

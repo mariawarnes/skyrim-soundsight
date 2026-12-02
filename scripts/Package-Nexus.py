@@ -50,7 +50,7 @@ for folder in ('src','include','tests','config','scripts','docs','assets','third
     source+=tree(root/folder,f'{prefix}/{folder}',source_only=True)
 for name in ('CMakeLists.txt','vcpkg.json','README.md','LICENSE','COPYING','VALIDATION.md'):
     source.append((root/name,f'{prefix}/{name}'))
-dependencies={'CommonLibSSE-NG':root/'extern/CommonLibSSE-NG','imgui':root/'extern/imgui'}
+dependencies={name:(root/'extern'/name if (root/'extern'/name).is_dir() else root/'vendor'/name) for name in ('CommonLibSSE-NG','imgui')}
 vcpkg=Path(args.vcpkg_root).resolve()
 for name in ('fmt','spdlog','rapidcsv','directxmath','directxtk'):
     candidates=sorted((vcpkg/'buildtrees'/name/'src').glob('*.clean'))
