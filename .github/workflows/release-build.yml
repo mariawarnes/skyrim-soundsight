@@ -2,8 +2,9 @@ name: Release build
 
 # Builds the SKSE plugin with the documented toolchain (MSVC, vcpkg, static runtime),
 # runs the tests, produces the three Nexus archives and attaches them to a DRAFT
-# GitHub release named after the version in vcpkg.json. Drafts are visible only to
-# people with write access; publishing (and uploading to Nexus) stays a manual step.
+# GitHub release named after the version in vcpkg.json, unless a release for that version
+# already exists. Drafts are visible only to people with write access; publishing (and
+# uploading to Nexus) stays a manual step.
 on:
   push:
     paths:
@@ -74,11 +75,13 @@ jobs:
           $version = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'version-semver'
           $tag = "v$version"
           $existing = gh release view $tag --json isDraft 2>$null | ConvertFrom-Json
-          if ($existing -and -not $existing.isDraft) {
-            Write-Host "$tag is already published; leaving it untouched."
+          if ($existing) {
+            # Never replace an existing release, draft or published: its archives may already be
+            # uploaded to Nexus, and a rebuild produces different bytes and hashes. Delete the
+            # release by hand to rebuild it.
+            Write-Host "$tag already exists (draft=$($existing.isDraft)); leaving it untouched. The build is in the workflow artifact."
             exit 0
           }
-          if ($existing) { gh release delete $tag --yes }
           $changelog = (Get-Content docs/release/CHANGELOG.md -Raw) -split "(?m)^(?=# )" | Where-Object { $_.Trim() } | Select-Object -First 1
           $notes = "$changelog`n---`nBuilt from ``$env:GITHUB_REF_NAME`` at $env:GITHUB_SHA. SHA-256 sums are in SHA256SUMS.txt."
           Set-Content -Path release-notes.md -Value $notes -Encoding utf8
