@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $buildPath = (Resolve-Path -LiteralPath $BuildDirectory).Path
-$packageVersion = '1.0.5'
+$packageVersion = '1.0.6'
 $stagingPath = Join-Path $projectRoot ('dist/staging-' + [guid]::NewGuid().ToString('N'))
 cmake --install $buildPath --config $Configuration --component DSI --prefix $stagingPath
 if ($LASTEXITCODE -ne 0) { throw 'Staging failed.' }

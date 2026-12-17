@@ -1,6 +1,6 @@
-# SoundSight 1.0.5 — corresponding source
+# SoundSight 1.0.6 — corresponding source
 
-This archive accompanies SoundSight-1.0.5.zip. It includes the project source, build and packaging scripts, configuration and sound-path data, licensed icon PNGs, embedded icon generator, tests, notices, and the dependency sources used to build the plugin. It does not include Microsoft compilers/SDKs, game binaries/assets, Java, FFDec or compiled third-party tools.
+This archive accompanies SoundSight-1.0.6.zip. It includes the project source, build and packaging scripts, configuration and sound-path data, licensed icon PNGs, embedded icon generator, tests, notices, and the dependency sources used to build the plugin. It does not include Microsoft compilers/SDKs, game binaries/assets, Java, FFDec or compiled third-party tools.
 
 ## Build
 

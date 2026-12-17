@@ -1,6 +1,6 @@
 {
   "name": "directional-sound-indicator",
-  "version-semver": "1.0.5",
+  "version-semver": "1.0.6",
   "builtin-baseline": "ee12231b20c95013c6638d845d04c91559a1d1ff",
   "dependencies": ["spdlog", "rapidcsv", "directxtk"]
 }

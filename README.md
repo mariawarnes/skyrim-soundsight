@@ -4,19 +4,32 @@ An accessibility mod for Skyrim Special Edition on Windows. SoundSight adds curv
 
 ## Source for Nexus review
 
-The **v1.0.5** tag preserves the contents of the corresponding source archive uploaded to Nexus, including its original documentation. Later documentation corrections on `main` do not change that snapshot.
+Each release tag preserves the contents of the corresponding source archive uploaded to Nexus, including its original documentation. Later documentation corrections on `main` do not change those snapshots.
 
-- [Exact 1.0.5 source](https://github.com/mariawarnes/soundsight/tree/v1.0.5)
-- [1.0.5 build instructions](https://github.com/mariawarnes/soundsight/blob/v1.0.5/SOURCE-BUILD.md)
-- [Optional offline native-icon extraction script](https://github.com/mariawarnes/soundsight/blob/v1.0.5/scripts/Prepare-NativeIcons-Offline.ps1)
+**1.0.6** (current)
 
-Original source ZIP SHA-256:
+- [Exact 1.0.6 source](https://github.com/mariawarnes/skyrim-soundsight/tree/v1.0.6)
+- [1.0.6 build instructions](https://github.com/mariawarnes/skyrim-soundsight/blob/v1.0.6/SOURCE-BUILD.md)
+- [1.0.6 release and downloads](https://github.com/mariawarnes/skyrim-soundsight/releases/tag/v1.0.6), built by the [release workflow](.github/workflows/release-build.yml)
+- Native-icon helpers: [Windows](https://github.com/mariawarnes/skyrim-soundsight/blob/v1.0.6/scripts/Prepare-NativeIcons-Offline.ps1), [Linux / Steam Deck](https://github.com/mariawarnes/skyrim-soundsight/blob/v1.0.6/scripts/prepare-native-icons-linux.py)
+
+```text
+6b072442fae0374a9e924d22b620b0a80f301ce453fb3602a342caaf04c76b9d  SoundSight-1.0.6.zip
+6a5e13cc0a30bef17176246040b8b046056a5a544c422271042e0f81cf1f67bf  SoundSight-1.0.6-Source.zip
+855a527dd7e865829b2bdb5934f4d802dbece42a94549682f559f41db226e042  SoundSight-1.0.6-Native-Icon-Setup.zip
+```
+
+**1.0.5**
+
+- [Exact 1.0.5 source](https://github.com/mariawarnes/skyrim-soundsight/tree/v1.0.5)
 
 ```text
 304ad41f4341915048c7695a2ed7fb215a7fb0a13a7cd624abfba6514f292b41  SoundSight-1.0.5-Source.zip
 ```
 
-GitHub-generated source archives have different archive bytes and hashes. The tag preserves the extracted files.
+The 1.0.5 source archive omits `vendor/CommonLibSSE-NG/.clang-format`, which CommonLibSSE-NG's CMake requires. Restore that file from upstream commit `a898f469` to build it, or use 1.0.6.
+
+GitHub-generated source archives have different archive bytes and hashes. The tags preserve the extracted files.
 
 ## Features
 
@@ -47,7 +60,7 @@ $env:VCPKG_ROOT = 'C:\path\to\vcpkg'
 
 ## Optional native Skyrim icons
 
-The offline helper reads the user's own stock Skyrim interface archive and extracts dragon, hoof, giant and grove icons using separately installed Java and FFDec. It performs no network operations and does not modify the original game archive. Read the optional Native Icon Setup download's README before running it. Native game assets, Java and FFDec are not included in this repository. Fallback artwork is available without this step.
+The optional helpers read the user's own stock Skyrim interface archive and extract dragon, hoof, giant and grove icons using Java and FFDec. Neither modifies the original game archive. The Windows helper performs no network operations and uses separately installed tools. The Linux / Steam Deck helper (`prepare-native-icons-linux.py`) can instead download pinned, checksum-verified portable copies of Java and FFDec after asking. Read the optional Native Icon Setup download's README before running either. Native game assets, Java and FFDec are not included in this repository. Fallback artwork is available without this step.
 
 The older `Prepare-NativeIcons.ps1` script is retained in the historical source snapshot; the separate Nexus helper uses `Prepare-NativeIcons-Offline.ps1`.
 

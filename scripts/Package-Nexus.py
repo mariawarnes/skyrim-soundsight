@@ -21,12 +21,14 @@ version=json.loads((root/'vcpkg.json').read_text())['version-semver']
 out=root/'dist'/f'SoundSight-{version}-Nexus';out.mkdir(parents=True,exist_ok=True)
 stage=root/'dist'/('nexus-stage-'+uuid.uuid4().hex)
 subprocess.run([args.cmake,'--install',str(root/args.build),'--config','Release','--component','DSI','--prefix',str(stage)],check=True,stdout=subprocess.DEVNULL)
+# CommonLibSSE-NG's CMakeLists lists .clang-format as a source; without it the source archive cannot build.
+keep_dotfiles={'.clang-format'}
 def tree(path,prefix,source_only=False):
     entries=[]
     banned={'.exe','.dll','.lib','.pdb','.obj','.o','.a','.so','.zip','.7z','.rar','.bsa','.swf'}
     for p in sorted(path.rglob('*')):
         rel=p.relative_to(path)
-        if not p.is_file() or any(part.startswith('.') or part in ('__pycache__','build','node_modules') for part in rel.parts):continue
+        if not p.is_file() or any((part.startswith('.') and part not in keep_dotfiles) or part in ('__pycache__','build','node_modules') for part in rel.parts):continue
         if p.suffix=='.pyc' or (source_only and p.suffix.lower() in banned):continue
         entries.append((p,(Path(prefix)/rel).as_posix()))
     return entries
@@ -50,7 +52,7 @@ for folder in ('src','include','tests','config','scripts','docs','assets','third
     source+=tree(root/folder,f'{prefix}/{folder}',source_only=True)
 for name in ('CMakeLists.txt','vcpkg.json','README.md','LICENSE','COPYING','VALIDATION.md'):
     source.append((root/name,f'{prefix}/{name}'))
-dependencies={'CommonLibSSE-NG':root/'extern/CommonLibSSE-NG','imgui':root/'extern/imgui'}
+dependencies={name:(root/'extern'/name if (root/'extern'/name).is_dir() else root/'vendor'/name) for name in ('CommonLibSSE-NG','imgui')}
 vcpkg=Path(args.vcpkg_root).resolve()
 for name in ('fmt','spdlog','rapidcsv','directxmath','directxtk'):
     candidates=sorted((vcpkg/'buildtrees'/name/'src').glob('*.clean'))
@@ -65,6 +67,7 @@ source.append((root/'docs/release/SOURCE-BUILD.md',f'{prefix}/SOURCE-BUILD.md'))
 sources=archive(f'SoundSight-{version}-Source.zip',source)
 helper=archive(f'SoundSight-{version}-Native-Icon-Setup.zip',[
     (root/'scripts/Prepare-NativeIcons-Offline.ps1','Prepare-NativeIcons-Offline.ps1'),
+    (root/'scripts/prepare-native-icons-linux.py','prepare-native-icons-linux.py'),
     (root/'docs/release/Native-icons.md','README.md'),(root/'LICENSE','LICENSE'),(root/'COPYING','COPYING')])
 
 for name in ('UPLOAD-GUIDE.md','Nexus-description.bbcode.txt','CHANGELOG.md'):

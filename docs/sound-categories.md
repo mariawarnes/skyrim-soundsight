@@ -58,6 +58,8 @@ Edit `Data/SKSE/Plugins/DirectionalSoundIndicator.ini`, then restart the game:
   Expiry fading can go below this floor so stopped cues disappear smoothly.
 - `ArcThicknessScaling=1`: optional second intensity cue (1.875–5 scaled pixels).
   The default `0` keeps a constant 4-pixel line thickness.
+- `HideInDialogue=1`: hides all indicators while a conversation is open. The default `0`
+  keeps them visible; non-directional speech then shows only during dialogue.
 - `SmoothingSeconds=0.12`: time constant for direction and intensity; set 0 to disable.
 - `Threshold=0.025`: hides the whole cue below the adjusted gain cutoff.
 - `Sensitivity=1.0`: scales gain before the cutoff and intensity mapping.

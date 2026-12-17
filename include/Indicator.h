@@ -46,6 +46,7 @@ struct Settings {
     bool followAudioVolume=false;
     float arcMinOpacity=0.25f;
     bool arcThicknessScaling=false;
+    bool hideInDialogue=false;
     bool previewLegend=false; // Standalone preview only; not a game setting.
     bool previewFades=false;
     unsigned toggleKey=0x76; // F7

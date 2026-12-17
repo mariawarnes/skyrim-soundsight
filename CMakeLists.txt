@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(DirectionalSoundIndicator VERSION 1.0.5 LANGUAGES CXX)
+project(DirectionalSoundIndicator VERSION 1.0.6 LANGUAGES CXX)
 option(DSI_BUILD_PLUGIN "Build the Skyrim SKSE plugin (Windows/MSVC)" ON)
 option(DSI_BUILD_DEMO "Build the standalone Windows HUD preview" ON)
 option(DSI_BUILD_TESTS "Build portable sound geometry tests" ON)
